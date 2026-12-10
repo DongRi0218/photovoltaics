@@ -1,0 +1,42 @@
+server:
+  port: 8080
+
+spring:
+  application:
+    name: pv-power-system2
+  datasource:
+    driver-class-name: com.mysql.cj.jdbc.Driver
+    # MySQL 8.4，数据库 pv_power_system（需先执行 sql/init.sql 建库）
+    url: jdbc:mysql://localhost:3306/pv_power_system?useUnicode=true&characterEncoding=utf8&serverTimezone=Asia/Shanghai&useSSL=false&allowPublicKeyRetrieval=true
+    username: root
+    password: "123456"
+
+# MyBatis-Plus 配置
+mybatis-plus:
+  configuration:
+    # 打印 SQL 日志，方便调试（生产环境可关闭）
+    log-impl: org.apache.ibatis.logging.stdout.StdOutImpl
+    # 驼峰命名自动映射（如 station_id -> stationId）
+    map-underscore-to-camel-case: true
+  global-config:
+    db-config:
+      # 主键策略：数据库自增
+      id-type: auto
+
+# 自定义业务配置
+pv:
+  jwt:
+    # JWT 签名密钥（生产环境请改为更复杂且保密的密钥）
+    secret: "pv-power-system-jwt-secret-key-please-change-in-production-2026"
+    # token 有效期（毫秒），默认 24 小时
+    expire-millis: 86400000
+  model:
+    # FastAPI 模型服务地址（Python 模型服务，由模型侧部署）
+    base-url: "http://localhost:8000"
+
+# springdoc（Swagger 文档）配置
+springdoc:
+  api-docs:
+    enabled: true
+  swagger-ui:
+    path: /swagger-ui.html
