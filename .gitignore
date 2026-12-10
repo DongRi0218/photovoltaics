@@ -31,3 +31,6 @@ build/
 
 ### VS Code ###
 .vscode/
+
+### WorkBuddy 本地记忆/配置 ###
+.workbuddy/
